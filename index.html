@@ -34,6 +34,15 @@ footer{border-top:1px solid var(--garis);padding:32px 20px}
 .reveal.in{opacity:1;transform:none}
 .hero h1{transition:transform .1s linear}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.proof{margin:32px 0;border:1px solid var(--garis);background:#fff;overflow:hidden;touch-action:pan-y;user-select:none}
+.proof-head{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px dashed var(--garis);font-size:13px;font-weight:600;letter-spacing:.1em}
+.proof-stage{position:relative;height:340px}
+.proof-under{position:absolute;inset:0;padding:24px;background:#f3ecd9}
+.proof-under b{font-size:26px}.proof-under p{max-width:34ch}
+.proof-sheet{position:absolute;inset:0;background:#fff;transform-origin:left center;box-shadow:8px 0 24px rgba(38,34,28,.18)}
+.proof-sheet img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.proof-tag{position:absolute;right:16px;bottom:16px;background:var(--tinta);color:#fff;padding:8px 12px;font-weight:800;font-size:14px}
+@media(prefers-reduced-motion:reduce){.proof-sheet{transition:none}}
 </style></head><body>
 <header><div class="bar"><div class="brand">Markaz Project</div>
 <nav><button class="on" data-p="katalog">Katalog &amp; Harga</button><button data-p="order">Cara Order</button><button data-p="lokasi">Lokasi</button></nav>
@@ -44,6 +53,12 @@ footer{border-top:1px solid var(--garis);padding:32px 20px}
 <h1>Harga cetak kelihatan sebelum chat.</h1>
 <p class="lead">Nota, stiker, yearbook, kalender. Rentang harga dari katalog, satuannya tertulis. Harga pasti sesudah ukuran, bahan, dan jumlah disebut.</p></div>
 
+<div class="proof reveal" id="proof">
+<div class="proof-head"><span>LEMBAR PROOF</span><span>GESER KE KIRI</span></div>
+<div class="proof-stage">
+<div class="proof-under"><b>Nota custom usaha</b><p>1/8 sampai 1 folio, 1–3 ply. Rangkap karbon untuk toko, laundry, bengkel, distributor.</p><p><b>Rp8–55 rb/buku</b></p><a class="order" href="https://wa.me/62881027707867?text=Halo%2C%20saya%20mau%20cetak%20nota%20custom">Order nota ini</a></div>
+<div class="proof-sheet" id="sheet"><img src="img/nota.jpg" alt="Hasil cetak nota custom"><div class="proof-tag">Hasil jadi · geser</div></div>
+</div></div>
 <h2 class="reveal">Buat jualan</h2>
 <div class="item reveal"><img src="img/nota.jpg" alt="Nota custom"><div><b>Nota custom usaha</b><p>1/8 sampai 1 folio, 1–3 ply. Untuk toko, laundry, bengkel, distributor.</p></div><div class="harga">Rp8–55 rb/buku<br><a class="order" href="https://wa.me/62881027707867?text=Halo%2C%20saya%20mau%20cetak%20nota%20custom">Order</a></div></div>
 <div class="item reveal"><img src="img/stiker.jpg" alt="Stiker label"><div><b>Stiker label makanan</b> <span class="free">· FREE DESAIN</span><p>Bontax dan vinyl plus cutting. Label kemasan supaya produk dikenal pembeli.</p></div><div class="harga">Rp8–30 rb/lembar<br><a class="order" href="https://wa.me/62881027707867?text=Halo%2C%20saya%20mau%20cetak%20stiker%20label">Order</a></div></div>
@@ -84,4 +99,9 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p)
 const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%4*70)+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const h=document.querySelector('.hero h1');if(h&&scrollY<600)h.style.transform='translateY('+(scrollY*.12)+'px)'},{passive:true});
+const sheet=document.getElementById('sheet');let drag=null;
+sheet.addEventListener('pointerdown',e=>{drag={x:e.clientX};sheet.setPointerCapture(e.pointerId)});
+sheet.addEventListener('pointermove',e=>{if(!drag)return;const dx=Math.min(0,e.clientX-drag.x);const r=Math.max(-82,dx/sheet.offsetWidth*100);sheet.style.transform='translateX('+r+'%) rotate('+(r*.04)+'deg)'});
+sheet.addEventListener('pointerup',()=>{drag=null;sheet.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';sheet.style.transform='translateX(-82%) rotate(-3deg)';setTimeout(()=>sheet.style.transition='',550)});
+sheet.addEventListener('dblclick',()=>{sheet.style.transition='transform .5s';sheet.style.transform='';setTimeout(()=>sheet.style.transition='',550)});
 </script></body></html>
