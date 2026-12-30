@@ -1,0 +1,3 @@
+# doc
+Skill dibuka file-nya: local-brainstorming, find-skills, antislop core+ui+copywriting+human+layoutmobile+code, design-md-reference (references/ tidak ada, token dari riset craft Aesop/Monocle), brandkit, design-taste-frontend. Brainstorming 12 ide, pilihan ide 1 katalog harga hidup.
+Isi skill yang dipakai: antislop-ui larangan gradient/card neon dan palette dari identitas; antislop-copywriting larang fakta karangan dan kata kosong; antislop-layoutmobile layout HP beda bukan desktop menyusut; antislop-human kontras dan tap; design-taste-frontend baca brief dan audit dulu; brainstorming divergent 12 ide SCAMPER klaster convergent.
